@@ -8,6 +8,12 @@ library(DT)
 library(leaflet)
 library(shinyjs)
 library(data.table)
+library(sf)
+
+world_map <- sf::st_read(
+    "data/map/world.geojson",
+    quiet = TRUE
+)
 
 cat("GLOBAL LOADED\n")
 
@@ -770,5 +776,69 @@ country_coords <- data.table::data.table(
   )
 )
 
+chart_theme <- function(p, dark = FALSE) {
 
+    dark <- isTRUE(dark)
 
+    fg <- if (dark) "#e5e5e5" else "#202020"
+    grid <- if (dark) "#414141" else "#d5d5d5"
+
+    palette <- if (dark) {
+        c(
+            "#a4543c",
+            "#e5e5e5",
+            "#a0a0a0",
+            "#666666",
+            "#93635e",
+            "#bfa09c"
+        )
+    } else {
+        c(
+            "#a5453c",
+            "#202020",
+            "#777777",
+            "#b5b5b5",
+            "#d9b6b1",
+            "#825650"
+        )
+    }
+
+    p %>%
+        layout(
+            font = list(
+                family = "monospace",
+                color = fg,
+                size = 12
+            ),
+
+            paper_bgcolor = "transparent",
+            plot_bgcolor = "transparent",
+
+            colorway = palette,
+            piecolorway = palette,
+
+            legend = list(
+                orientation = "h",
+                x = 0.5,
+                xanchor = "center",
+                y = -0.2,
+                yanchor = "top"
+            ),
+
+            margin = list(
+                b = 120
+            ),
+
+            xaxis = list(
+                gridcolor = grid,
+                zerolinecolor = grid,
+                linecolor = fg
+            ),
+
+            yaxis = list(
+                gridcolor = grid,
+                zerolinecolor = grid,
+                linecolor = fg
+            )
+        )
+}
