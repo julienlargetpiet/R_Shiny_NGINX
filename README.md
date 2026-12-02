@@ -44,6 +44,9 @@ bsicons
 shinymanager
 shinycssloaders
 DT
+plotly
+leaflet
+sf
 </pre>
 
 <h2>Authentication</h2>
